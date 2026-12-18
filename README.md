@@ -1,5 +1,7 @@
 # gamesir-connect-repack
 
+![GameSir Connect 1.17.7 on Linux — Tarantula CE](docs/screenshot.png)
+
 **GameSir Connect 1.17.7 (Windows, Electron) → Linux.** A from-scratch
 reverse-engineering + repackaging port, validated against live hardware.
 (RE and first port ran against 1.14.5; migrated to 1.17.7 with
