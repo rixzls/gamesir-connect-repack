@@ -45,7 +45,7 @@ node-hid shim (the win32 prebuild has a V8 ABI mismatch; the shim also had to
 emit *libusb-shaped* events or the app rejected re-enumerated devices),
 `ref-wchar-napi` iconv → pure-JS shim, ffi-napi/node-hid `.node` binaries
 swapped for linux prebuilds **pre-pack** (node-gyp-build resolves
-`build/Release` first), asar repacked with 21 unpacked dirs (1209 files),
+`build/Release` first), asar repacked with 15 unpacked dirs (1006 files),
 8 main-process JS patches, firmware update deliberately **removed** at four
 layers (bricking-risk decision — full JieLi protocol documented instead),
 plus quality-of-life fixes (quit race, disconnect EIO noise, Escape→back).
