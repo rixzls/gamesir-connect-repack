@@ -1,5 +1,10 @@
 # GameSir Connect 1.14.5 — Linux Repack (our RE project)
 
+> RE notes below are from the original **1.14.5** analysis; the wire protocol
+> and app logic were re-validated on **1.17.7** after migration (identical
+> protocol, minified bundles, version-conditional patch anchors in
+> `patches/apply-patches.mjs`).
+
 Reverse-engineered **GameSir Connect Setup 1.14.5.exe** (NSIS, Electron 13.6.9,
 unminified main process) from scratch with REA + Ghidra, then ported to Linux
 by repackaging the official app with anchor-verified patches. Validated

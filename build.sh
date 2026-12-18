@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# GameSir Connect 1.14.5 → Linux repackager (end-to-end, from the official installer)
+# GameSir Connect 1.17.7 → Linux repackager (end-to-end, from the official installer)
+# (migrated from 1.14.5 on 2026-12-17 — version-conditional patch anchors)
 #
 # No GameSir code is distributed by this script: it downloads the official
 # Windows installer, verifies it against GameSir's own latest.yml sha512,
@@ -26,12 +27,13 @@ sha512() { sha256sum "$1" | awk '{print $1}'; } # placeholder name, sha512 below
 sha512sum() { command sha512sum "$1" | awk '{print $1}'; }
 
 # ---------------------------------------------------------------- 1. installer
-log "1/7 installer (pinned 1.14.5; sha512 cross-check when possible)"
-# Pinned: our full RE + validation run against 1.14.5 (sha512 recorded below).
-PINNED_VERSION=1.14.5
-PINNED_SHA512=dafaedf314ba9d3d5d9a32ed353a8038ebf9cf39fb51dbfbdab01eaac836977f8ba1785e919d16256755abccc59ef05358e81cf37cd2fc8b86a0a63865477c24
+log "1/7 installer (pinned ${PINNED_VERSION}; sha512 cross-check when possible)"
+# Pinned: full RE + validation ran against 1.14.5; migrated to 1.17.7 (the
+# updater-feed release, 2026-07-13) with re-derived minification-safe anchors.
+PINNED_VERSION=1.17.7
+PINNED_SHA512=ea569841935674fb07659809771972e03bdba574a66ef2d4e0c72101f264fccae6648636a27283a842c1d84940549cec9f5bb7a4948c95ac5a66be4aa5ea21dc
 INSTALLER="GameSir Connect Setup ${PINNED_VERSION}.exe"
-[[ -f "$INSTALLER" ]] || [[ -f "GameSir Connect Setup 1.14.5.exe" ]] || true
+[[ -f "$INSTALLER" ]] || true
 if [[ ! -f "$INSTALLER" ]]; then
   # no local copy: take whatever latest.yml serves and verify its sha512 (base64)
   LATEST_YML="https://pc-connect-update.gamesir-cdn.com/latest.yml"
@@ -43,17 +45,16 @@ if [[ ! -f "$INSTALLER" ]]; then
   curl -sfL -o "$INSTALLER" "https://pc-connect-update.gamesir-cdn.com/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$VER")/$INSTALLER"
   if [[ -n "$B64" ]]; then
     GOT="$(sha512sum "$INSTALLER" | awk '{print $1}')"
-    WANT="$(printf '%s' "$B64" | openssl base64 -d 2>/dev/null | od -An -tx1 | tr -d ' \n')"
+    WANT="$(printf '%s' "$B64" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>process.stdout.write(Buffer.from(d.trim(),"base64").toString("hex")))' 2>/dev/null)"
     [[ -z "$WANT" || "$GOT" == "$WANT" ]] || { echo "ERROR: installer sha512 mismatch"; echo " want $WANT"; echo " got  $GOT"; exit 1; }
     log "installer sha512 OK (vs latest.yml)"
   fi
 else
-  cp -n "GameSir Connect Setup 1.14.5.exe" "$INSTALLER" 2>/dev/null || true
   GOT="$(sha512sum "$INSTALLER" | awk '{print $1}')"
   if [[ "$GOT" == "$PINNED_SHA512" ]]; then
-    log "installer sha512 OK (pinned 1.14.5 manifest)"
+    log "installer sha512 OK (pinned ${PINNED_VERSION} manifest)"
   else
-    log "WARN: installer sha512 != recorded 1.14.5 manifest — proceeding"
+    log "WARN: installer sha512 != recorded ${PINNED_VERSION} manifest — proceeding"
     log "  got  $GOT"
   fi
 fi
@@ -131,7 +132,7 @@ cat > "$DESKTOP" <<ENTRY
 [Desktop Entry]
 Type=Application
 Name=GameSir Connect
-Comment=GameSir controller configuration (Linux repack of 1.14.5)
+Comment=GameSir controller configuration (Linux repack of 1.17.7)
 Exec=$BIN_LINK
 Terminal=false
 Categories=Game;Utility;

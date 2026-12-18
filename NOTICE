@@ -6,7 +6,7 @@ Scope of this project's licensing:
 1. THIS REPO (patches, scripts, documentation, shims, probes)
    Licensed under the MIT License (LICENSE).
 
-2. GAMEsir CONNECT 1.14.5 (the repackaged application)
+2. GAMESIR CONNECT 1.14.5 / 1.17.7 (the repackaged application)
    Not distributed by this repo. `build.sh` downloads the official Windows
    installer from GameSir's own update CDN and verifies its SHA-512 against a
    pinned checksum before unwrapping and patching it locally. All rights to

@@ -1,20 +1,22 @@
 # gamesir-connect-repack
 
-**GameSir Connect 1.14.5 (Windows, Electron) → Linux.** A from-scratch
+**GameSir Connect 1.17.7 (Windows, Electron) → Linux.** A from-scratch
 reverse-engineering + repackaging port, validated against live hardware.
+(RE and first port ran against 1.14.5; migrated to 1.17.7 with
+version-conditional, minification-safe patch anchors.)
 
 The official app is a Windows NSIS installer wrapping Electron 13.6.9 with a
 handful of Windows-only native edges. This repo contains the **entire port as
 a reproducible pipeline**: no GameSir code is redistributed — `build.sh`
 downloads the official installer, verifies its sha512 against a pinned
-manifest, unwraps it, applies 30 anchor-verified patches, and installs.
+manifest, unwraps it, applies ~30 anchor-verified patches, and installs.
 
 ```
 ┌────────────────────────┐   7z + asar    ┌─────────────────────┐
-│ GameSir Connect Setup  │ ─────────────► │ appsrc/ (unminified  │
-│ 1.14.5.exe (NSIS)      │   extract      │  webpack main.js)    │
+│ GameSir Connect Setup  │ ─────────────► │ appsrc/ (webpack     │
+│ 1.17.7.exe (NSIS)      │   extract      │  main.js + renderer) │
 └────────────────────────┘                └──────────┬──────────┘
-                                                     │ 30 anchor-verified
+                                                     │ anchor-verified
 ┌────────────────────────┐                ┌──────────▼──────────┐
 │ Electron 13.6.9        │ ─────────────► │ linux/ (installable  │
 │ linux-x64 + linux      │   assemble     │  Linux app tree)     │
@@ -27,7 +29,7 @@ manifest, unwraps it, applies 30 anchor-verified patches, and installs.
 | Piece | Description |
 |---|---|
 | `build.sh` | cold pipeline: download → sha512 verify → unwrap → patch → install |
-| `patches/apply-patches.mjs` | **30 anchor-verified patch actions** — every replacement fails hard on string drift |
+| `patches/apply-patches.mjs` | **anchor-verified patch actions** — every replacement fails hard on string drift; version-conditional (1.14.5 unminified ↔ 1.17.7 minified); `GS_COLLECT_DRIFTS=1` reports all dead anchors for future migrations |
 | `patches/usb-detection-shim.js` | node-hid polling shim preserving the native module's event API (libusb-shaped descriptors) |
 | `patches/validate.mjs` | raw-HID protocol validator (9 stages, live device) |
 | `patches/pollrate*.mjs` | polling-rate measurement probes |
@@ -77,7 +79,10 @@ udev rule from `packaging/` (uaccess ACL usually suffices).
 
 ## Status
 
-Port of **1.14.5** (pinned sha512). Firmware update intentionally absent —
+Port of **1.17.7** (the updater-feed release; pinned sha512), migrated from
+1.14.5 (where the RE, bug-hunt, and hardware validation originated). Full
+validator suite re-passed on 1.17.7: profile 3 read/write/revert byte-
+identical vs the 1.14.5 capture. Firmware update intentionally absent —
 `notes/FIRMWARE.md` holds the complete protocol spec to reimplement it.
 
 ## Legal
