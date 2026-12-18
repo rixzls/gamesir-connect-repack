@@ -1,0 +1,5 @@
+# GameSir Connect (Linux repack) — hidraw access for GameSir controllers
+# Observed: Tarantula (T3CE-class) 3537:103d config+gamepad on /dev/hidraw*
+# Add dongle PIDs here as observed in step 9 (wireless config PIDs).
+ACTION=="add|change", SUBSYSTEM=="usb", ATTRS{idVendor}=="3537", ATTRS{idProduct}=="103d", MODE="0666", TAG+="uaccess"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3537", ATTRS{idProduct}=="103d", MODE="0666", TAG+="uaccess"

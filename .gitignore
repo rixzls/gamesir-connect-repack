@@ -1,0 +1,25 @@
+# --- build stages (regenerable via build.sh from the pinned installer) ---
+/GameSir Connect Setup *.exe
+/extracted/
+/payload/
+/SHA512SUMS.txt
+/linux/repack-manifest.json
+
+# --- working trees ---
+/build/
+/linux/
+/appsrc/
+
+# --- RE evidence & decompiles (regenerable; huge) ---
+/notes/rea-js-evidence
+/notes/hw-profile-*.bin
+/ghidra-out/
+
+# --- misc ---
+*.log
+/tmp-*.log
+.DS_Store
+
+# session-resumption docs (local only; lessons ported to notes/SOLUTION.md)
+/HANDOFF.md
+/HANDOFF-AUDIT.md

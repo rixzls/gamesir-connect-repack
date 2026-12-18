@@ -1,0 +1,35 @@
+NOTICE
+======
+
+Scope of this project's licensing:
+
+1. THIS REPO (patches, scripts, documentation, shims, probes)
+   Licensed under the MIT License (LICENSE).
+
+2. GAMEsir CONNECT 1.14.5 (the repackaged application)
+   Not distributed by this repo. `build.sh` downloads the official Windows
+   installer from GameSir's own update CDN and verifies its SHA-512 against a
+   pinned checksum before unwrapping and patching it locally. All rights to
+   the original application, its assets, its bundled TypeScript/JS sources,
+   and its vendor DLLs remain with GameSir. "GameSir Connect" and "GameSir"
+   are trademarks of GameSir.
+
+3. UPSTREAM COMPONENTS referenced by the build
+   - Electron 13.6.9 (linux-x64) — MIT, downloaded from electron/electron
+     GitHub releases with SHASUMS256 verification.
+   - node-hid 2.2.0 linux prebuild — MIT, node-hid/node-hid releases.
+   - usb-detection 4.14.1 — MIT, MadLittleMods/node-usb-detection (referenced;
+     at runtime replaced by our node-hid polling shim).
+   - ffi-napi / ref-napi / ref-struct-napi — MIT/LGPL-family upstream modules.
+   - @electron/asar — MIT.
+
+4. RESEARCH ARTIFACTS (when present locally)
+   - ghidra-out/ — decompiled output of GameSir's bundled vendor DLLs,
+     produced by our own Ghidra pipeline (derived from GameSir binaries;
+     kept local / gitignored by default).
+   - notes/rea-js-evidence — REA JavaScript-application graph of the
+     unpacked app (gitignored by default).
+
+5. DEVICE DATA
+   - notes/hw-profile-*.bin — a profile capture from the author's own
+     controller, kept as a test fixture (gitignored by default).
