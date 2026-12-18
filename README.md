@@ -94,6 +94,13 @@ sudo chmod 4755 ~/.local/share/gamesir-connect/chrome-sandbox
 No rebuild needed — the launcher picks it up on next start. (An AUR-style
 package would install as root and get this for free.)
 
+> Measured quirk on CachyOS (kernel 7.3, Electron 13/Chrome 91): with the
+> setuid helper correctly installed, the sandboxed zygotes do enter a fresh
+> user namespace — but Chromium 91 forks the renderer/GPU/utility processes
+> directly from the browser process anyway, so `Seccomp: 0` regardless of
+> flag state. A 2021 browser silently routing around its own sandbox on a
+> 2026 kernel; setuid remains the *correct* declared state either way.
+
 **udev rule** from `packaging/70-gamesir.rules` — only needed if your distro's
 `uaccess` ACL doesn't already grant hidraw access to the seat user.
 
