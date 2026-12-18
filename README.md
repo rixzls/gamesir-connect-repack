@@ -56,6 +56,7 @@ plus quality-of-life fixes (quit race, disconnect EIO noise, Escape→back).
 - [`notes/FIRMWARE.md`](notes/FIRMWARE.md) — JieLi DFU deep dive (JSUD framing, LFSR cipher, CRC16) + removal rationale
 - [`notes/PATCH-SPEC.md`](notes/PATCH-SPEC.md) — every Windows dependency and its replacement
 - [`notes/SOLUTION.md`](notes/SOLUTION.md) — the learn artifact: 8 problems → fixes
+- **Release asset** `gamesir-dfu-library-1.17.7.tar.gz` — the complete 52-image DFU firmware library (85 MB, sha512-manifested) as an archive: the physical artifacts of the removed firmware-update feature, hash-identical vendor DLLs included, so the protocol in `notes/FIRMWARE.md` can be exercised without a Windows install
 
 ## Hardware validation (GameSir Tarantula 8K PC, T3CE, 3537:103d)
 
