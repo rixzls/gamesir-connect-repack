@@ -17,7 +17,7 @@ is documented in `FIRMWARE.md` for future reimplementation.
 
 ```bash
 ./build.sh                 # full pipeline from cached stages → install
-~/.local/bin/gamesir-connect
+~/.local/bin/gamesir
 ```
 
 Optional hardening:
@@ -50,7 +50,7 @@ ffi-napi/node-hid `.node` binaries swapped for linux prebuilds **pre-pack**
 (node-gyp-build resolves `build/Release` first; asar hides post-pack files),
 asar repacked with 1143 unpacked files, 15 anchor-verified JS patches, DFU
 removed (3 kill patches + update flags forced false), binary renamed
-`gamesir-connect`, launcher with sandbox-aware `--no-sandbox`.
+`gamesir`, launcher with sandbox-aware `--no-sandbox`.
 
 ## Validation evidence
 

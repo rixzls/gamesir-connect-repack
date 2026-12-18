@@ -87,10 +87,10 @@ log(`electron zip sha256 OK (${actual.slice(0, 16)}…)`);
 
 fs.rmSync(LINUX, { recursive: true, force: true });
 copyDir(P('build', 'electron13'), LINUX);
-fs.renameSync(P('linux', 'electron'), P('linux', 'gamesir-connect'));
-fs.chmodSync(P('linux', 'gamesir-connect'), 0o755);
+fs.renameSync(P('linux', 'electron'), P('linux', 'gamesir'));
+fs.chmodSync(P('linux', 'gamesir'), 0o755);
 if (fs.existsSync(P('linux', 'chrome-sandbox'))) fs.chmodSync(P('linux', 'chrome-sandbox'), 0o4755);
-log('runtime assembled, binary renamed to gamesir-connect');
+log('runtime assembled, binary renamed to gamesir');
 
 // ------------------------------------------------------------- resources ----
 console.log('== resources/ ==');

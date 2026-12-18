@@ -18,7 +18,7 @@ cd "$ROOT"
 FRESH=0; [[ "${1:-}" == "--fresh" ]] && FRESH=1
 
 INSTALL_DIR="${GS_INSTALL_DIR:-$HOME/.local/share/gamesir-connect}"
-BIN_LINK="${GS_BIN:-$HOME/.local/bin/gamesir-connect}"
+BIN_LINK="${GS_BIN:-$HOME/.local/bin/gamesir}"
 ELECTRON_VERSION=13.6.9
 LATEST_YML="https://pc-connect-update.gamesir-cdn.com/latest.yml"
 
@@ -123,10 +123,10 @@ cat > "$BIN_LINK" <<'WRAPPER'
 DIR="$(dirname "$(readlink -f "$0")")/../share/gamesir-connect"
 ARGS=(--no-sandbox)   # chrome-sandbox needs root:root setuid (sudo chroot 4755) — optional
 if [[ -u "$DIR/chrome-sandbox" ]]; then ARGS=(); fi
-exec "$DIR/gamesir-connect" "${ARGS[@]}" "$@"
+exec "$DIR/gamesir" "${ARGS[@]}" "$@"
 WRAPPER
 chmod +x "$BIN_LINK"
-DESKTOP="$HOME/.local/share/applications/gamesir-connect.desktop"
+DESKTOP="$HOME/.local/share/applications/gamesir.desktop"
 mkdir -p "$(dirname "$DESKTOP")"
 cat > "$DESKTOP" <<ENTRY
 [Desktop Entry]

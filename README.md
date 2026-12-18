@@ -74,7 +74,7 @@ plus quality-of-life fixes (quit race, disconnect EIO noise, Escape→back).
 ```bash
 ./build.sh                  # cached stages → patch → install to ~/.local/share
 ./build.sh --fresh          # re-download + re-unpack from the official installer
-~/.local/bin/gamesir-connect
+~/.local/bin/gamesir
 ```
 
 Optional: `chrome-sandbox` setuid (launcher auto-drops `--no-sandbox`),
