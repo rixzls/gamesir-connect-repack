@@ -121,13 +121,14 @@ cat > "$BIN_LINK" <<'WRAPPER'
 #!/usr/bin/env bash
 # GameSir Connect (Linux repack) launcher — detaches from the terminal.
 # The app has a single-instance lock: a second launch focuses the existing
-# window (second-instance → showWindow) and exits. Launch log:
-#   ~/.local/state/gamesir-launch.log
+# window (second-instance → showWindow) and exits. Launch log (truncated
+# per launch, lives next to the program):
+#   <install dir>/launch.log
 DIR="$(dirname "$(readlink -f "$0")")/../share/gamesir-connect"
 ARGS=(--no-sandbox)   # chrome-sandbox needs root:root setuid (sudo chroot 4755) — optional
 if [[ -u "$DIR/chrome-sandbox" ]]; then ARGS=(); fi
-LOG="${XDG_STATE_HOME:-$HOME/.local/state}/gamesir-launch.log"
-mkdir -p "$(dirname "$LOG")"
+LOG="$DIR/launch.log"
+: >"$LOG"
 setsid "$DIR/gamesir" "${ARGS[@]}" "$@" </dev/null >>"$LOG" 2>&1 &
 WRAPPER
 chmod +x "$BIN_LINK"
