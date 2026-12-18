@@ -77,8 +77,30 @@ plus quality-of-life fixes (quit race, disconnect EIO noise, Escape→back).
 ~/.local/bin/gamesir
 ```
 
-Optional: `chrome-sandbox` setuid (launcher auto-drops `--no-sandbox`),
-udev rule from `packaging/` (uaccess ACL usually suffices).
+### Optional hardening
+
+**Chromium sandbox.** The launcher auto-detects: if `chrome-sandbox` is
+root-owned and setuid it launches clean, otherwise it passes `--no-sandbox`.
+A user-run `build.sh` leaves the file user-owned (setuid needs root ownership
+to have any effect), so out of the box you get `--no-sandbox` — fine for this
+app, whose renderer only ever loads GameSir's own bundled local UI. To enable
+the real seccomp/namespace sandbox:
+
+```bash
+sudo chown root:root ~/.local/share/gamesir-connect/chrome-sandbox
+sudo chmod 4755 ~/.local/share/gamesir-connect/chrome-sandbox
+```
+
+No rebuild needed — the launcher picks it up on next start. (An AUR-style
+package would install as root and get this for free.)
+
+**udev rule** from `packaging/70-gamesir.rules` — only needed if your distro's
+`uaccess` ACL doesn't already grant hidraw access to the seat user.
+
+```bash
+sudo install -m644 packaging/70-gamesir.rules /etc/udev/rules.d/
+sudo udevadm control --reload && sudo udevadm trigger
+```
 
 ## Status
 
