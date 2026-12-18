@@ -259,6 +259,14 @@ patchTextSoft(P('build', 'appsrc-patched', 'dist', 'electron', 'main.js'),
 // anchor-verified guards:
 {
   const MJ = P('build', 'appsrc-patched', 'dist', 'electron', 'main.js');
+  // S1: single-instance lock loser must HARD-exit. Upstream calls app.quit()
+  //     when the lock is lost, but quit() during window-creation is ignored
+  //     (measured: second instance survived with a half-built window and
+  //     its own built-in 启动失败 dialog). The lock loser has no device state
+  //     yet — app.exit(0) is exact. Anchor is unique (only app.quit() site).
+  patchText(MJ,
+    'S.a.info("Another instance is already running, quitting..."),y.app.quit(),!1)',
+    'S.a.info("Another instance is already running, quitting..."),y.app.exit(0),!1)');
   // a) package stays (renderer profile() getter derefs dfuPackageInfo.mustUpdateFirst)
   //    but update flags are forced false → update UI never fires, navigation works.
   //    1.17.7: locals o/l/s.default, minified return shape.
